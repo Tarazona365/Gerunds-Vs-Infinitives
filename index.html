@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campuslands Use of English Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        moodle: {
+                            blue: '#1d4ed8',
+                            darkBlue: '#1e3a8a',
+                            lightBlue: '#60a5fa',
+                            accent: '#0ea5e9',
+                            bg: '#f8fafc',
+                            dark: '#0f172a',
+                        },
+                        textMuted: '#475569',
+                        success: '#10b981',
+                        danger: '#ef4444',
+                        warning: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .option-btn { transition: all 0.2s ease-in-out; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-moodle-bg font-sans text-moodle-dark">
+
+    <!-- Top Navigation Bar -->
+    <nav class="bg-white border-b border-gray-200 px-4 py-2 flex items-center justify-end shadow-sm sticky top-0 z-20">
+        <div id="progress-pill" class="bg-moodle-darkBlue text-white px-4 py-1.5 rounded-full text-sm flex items-center gap-2">
+            <span class="font-semibold text-moodle-lightBlue">Progress:</span>
+            <span id="progress-text" class="text-warning font-bold">0 / 25</span>
+        </div>
+    </nav>
+
+    <!-- Header Banner -->
+    <header class="bg-moodle-darkBlue relative overflow-hidden">
+        <!-- Decorative crosses from the screenshot -->
+        <div class="absolute top-4 right-8 text-warning font-bold text-2xl opacity-80 grid grid-cols-2 gap-4">
+            <span>+</span><span>+</span>
+            <span>+</span><span>+</span>
+        </div>
+        <div class="max-w-4xl mx-auto px-6 py-10 relative z-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Campuslands English</h1>
+            <p class="text-moodle-lightBlue text-lg font-medium">A2 Use of English: Gerunds & Infinitives</p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-4 md:p-8 -mt-6 relative z-10">
+        
+        <!-- Results Banner (Hidden initially) -->
+        <div id="results-section" class="hidden mb-8 bg-white rounded-xl shadow-lg border-t-4 border-moodle-blue p-6 fade-in flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- Injected by JS -->
+        </div>
+
+        <!-- Questions Container -->
+        <div id="questions-container" class="space-y-6">
+            <!-- Questions will be injected here by JS -->
+        </div>
+
+        <!-- Footer / Actions -->
+        <div id="submit-container" class="mt-10 bg-white p-8 rounded-xl shadow-sm border border-gray-200 text-center">
+            <p id="submit-warning" class="text-textMuted mb-6 font-medium">You have answered 0 of 25 questions.</p>
+            <button onclick="submitTest()" class="bg-moodle-blue hover:bg-moodle-darkBlue text-white px-10 py-4 rounded-xl text-xl font-bold shadow-md transition-all inline-flex items-center gap-2">
+                Submit Test Evaluation
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 text-center py-6 mt-12 text-gray-500 text-sm">
+        <p>© 2024 Campuslands. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const questionsData = [
+            { id: 1, text: "She enjoys ________ (read) books on the weekend.", correct: "reading", options: ["reading", "to read", "read"] },
+            { id: 2, text: "I want ________ (learn) how to play the piano.", correct: "to learn", options: ["learning", "to learn", "learn"] },
+            { id: 3, text: "He avoids ________ (drive) at night because it is dangerous.", correct: "driving", options: ["driving", "to drive", "drive"] },
+            { id: 4, text: "We need ________ (leave) now if we want to catch the bus.", correct: "to leave", options: ["leaving", "to leave", "leave"] },
+            { id: 5, text: "They finished ________ (work) early today.", correct: "working", options: ["working", "to work", "work"] },
+            { id: 6, text: "She decided ________ (stay) home and watch a movie.", correct: "to stay", options: ["staying", "to stay", "stay"] },
+            { id: 7, text: "I don't mind ________ (help) you with your homework.", correct: "helping", options: ["helping", "to help", "help"] },
+            { id: 8, text: "I hope ________ (see) you soon.", correct: "to see", options: ["seeing", "to see", "see"] },
+            { id: 9, text: "He suggested ________ (go) out for dinner.", correct: "going", options: ["going", "to go", "go"] },
+            { id: 10, text: "They plan ________ (travel) to Europe next year.", correct: "to travel", options: ["traveling", "to travel", "travel"] },
+            { id: 11, text: "We practice ________ (speak) English every afternoon.", correct: "speaking", options: ["speaking", "to speak", "speak"] },
+            { id: 12, text: "He promised ________ (call) me when he arrives.", correct: "to call", options: ["calling", "to call", "call"] },
+            { id: 13, text: "I miss ________ (live) in the city.", correct: "living", options: ["living", "to live", "live"] },
+            { id: 14, text: "She agreed ________ (help) us organize the party.", correct: "to help", options: ["helping", "to help", "help"] },
+            { id: 15, text: "Keep ________ (practice) and you will improve!", correct: "practicing", options: ["practicing", "to practice", "practice"] },
+            { id: 16, text: "He offered ________ (drive) me to the airport.", correct: "to drive", options: ["driving", "to drive", "drive"] },
+            { id: 17, text: "Do you enjoy ________ (watch) sports on TV?", correct: "watching", options: ["watching", "to watch", "watch"] },
+            { id: 18, text: "We want ________ (eat) at the new restaurant tonight.", correct: "to eat", options: ["eating", "to eat", "eat"] },
+            { id: 19, text: "She avoids ________ (eat) sugar to stay healthy.", correct: "eating", options: ["eating", "to eat", "eat"] },
+            { id: 20, text: "I hope ________ (pass) my math exam tomorrow.", correct: "to pass", options: ["passing", "to pass", "pass"] },
+            { id: 21, text: "Have you finished ________ (clean) your bedroom?", correct: "cleaning", options: ["cleaning", "to clean", "clean"] },
+            { id: 22, text: "They decided ________ (buy) a new house.", correct: "to buy", options: ["buying", "to buy", "buy"] },
+            { id: 23, text: "Would you mind ________ (wait) for ten minutes?", correct: "waiting", options: ["waiting", "to wait", "wait"] },
+            { id: 24, text: "I promise ________ (tell) you the truth.", correct: "to tell", options: ["telling", "to tell", "tell"] },
+            { id: 25, text: "My friend suggested ________ (visit) the museum.", correct: "visiting", options: ["visiting", "to visit", "visit"] }
+        ];
+
+        let answers = {};
+        let isSubmitted = false;
+
+        function init() {
+            const container = document.getElementById('questions-container');
+            
+            // Build HTML for all questions
+            container.innerHTML = questionsData.map((q, index) => `
+                <div id="q-card-${q.id}" class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 transition-all relative overflow-hidden">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded bg-gray-100 text-moodle-dark font-bold text-sm border border-gray-200">
+                            ${index + 1}
+                        </div>
+                        <div class="flex-grow">
+                            <p class="text-lg font-medium text-moodle-dark mb-5 leading-relaxed">
+                                ${q.text.replace('________', `<span class="inline-block min-w-[5rem] border-b-2 border-gray-300 mx-2 text-center text-moodle-blue font-bold relative top-1"><span id="blank-${q.id}">&nbsp;</span></span>`)}
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                ${q.options.map(opt => `
+                                    <button
+                                        onclick="selectOption(${q.id}, '${opt}')"
+                                        id="btn-${q.id}-${opt.replace(/\s+/g, '-')}"
+                                        class="option-btn px-4 py-3 rounded-lg border-2 text-left bg-white border-gray-200 hover:border-moodle-blue hover:bg-moodle-bg text-textMuted focus:outline-none"
+                                    >
+                                        <span class="font-medium">${opt}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            updateProgress();
+        }
+
+        function selectOption(qId, option) {
+            if (isSubmitted) return;
+            answers[qId] = option;
+            const q = questionsData.find(x => x.id === qId);
+
+            // Update the text in the blank
+            document.getElementById(`blank-${qId}`).textContent = option;
+
+            // Reset and highlight buttons
+            q.options.forEach(opt => {
+                const btnId = `btn-${qId}-${opt.replace(/\s+/g, '-')}`;
+                const btn = document.getElementById(btnId);
+                if (opt === option) {
+                    btn.className = "option-btn px-4 py-3 rounded-lg border-2 text-left bg-moodle-darkBlue border-moodle-darkBlue text-white shadow-md focus:outline-none";
+                } else {
+                    btn.className = "option-btn px-4 py-3 rounded-lg border-2 text-left bg-white border-gray-200 hover:border-moodle-blue hover:bg-moodle-bg text-textMuted focus:outline-none";
+                }
+            });
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answeredCount = Object.keys(answers).length;
+            document.getElementById('progress-text').textContent = `${answeredCount} / ${questionsData.length}`;
+            document.getElementById('submit-warning').textContent = `You have answered ${answeredCount} of ${questionsData.length} questions.`;
+        }
+
+        function submitTest() {
+            const answeredCount = Object.keys(answers).length;
+            if (answeredCount < questionsData.length) {
+                if (!confirm(`You have only answered ${answeredCount} out of ${questionsData.length} questions. Are you sure you want to submit?`)) {
+                    return;
+                }
+            }
+
+            isSubmitted = true;
+            let score = 0;
+
+            questionsData.forEach(q => {
+                const isCorrect = answers[q.id] === q.correct;
+                const isAnswered = answers[q.id] !== undefined;
+                if (isCorrect) score++;
+
+                const card = document.getElementById(`q-card-${q.id}`);
+                const blankSpan = document.getElementById(`blank-${q.id}`);
+
+                // Update card styling
+                if (isCorrect) {
+                    card.className = "bg-success/10 rounded-xl shadow-sm border border-success/40 p-6 transition-all";
+                    blankSpan.className = "text-success";
+                } else {
+                    card.className = "bg-danger/10 rounded-xl shadow-sm border border-danger/30 p-6 transition-all";
+                    blankSpan.className = "text-danger";
+                    if (!isAnswered) blankSpan.textContent = "—";
+                }
+
+                // Update buttons to show correct/incorrect
+                q.options.forEach(opt => {
+                    const btnId = `btn-${q.id}-${opt.replace(/\s+/g, '-')}`;
+                    const btn = document.getElementById(btnId);
+                    btn.disabled = true;
+                    btn.style.cursor = "default";
+
+                    const isCorrectOpt = opt === q.correct;
+                    const isSelected = answers[q.id] === opt;
+
+                    if (isCorrectOpt) {
+                         btn.className = "option-btn px-4 py-3 rounded-lg border-2 text-left bg-success/20 border-success text-success font-bold flex justify-between items-center";
+                         btn.innerHTML = `<span>${opt}</span> <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
+                    } else if (isSelected && !isCorrectOpt) {
+                         btn.className = "option-btn px-4 py-3 rounded-lg border-2 text-left bg-danger/10 border-danger/60 text-danger flex justify-between items-center opacity-80";
+                         btn.innerHTML = `<span>${opt}</span> <svg class="w-5 h-5 text-danger" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                    } else {
+                         btn.className = "option-btn px-4 py-3 rounded-lg border-2 text-left bg-white border-gray-200 text-gray-400 opacity-50";
+                    }
+                });
+            });
+
+            // Show results section
+            const percentage = Math.round((score / questionsData.length) * 100);
+            const resultsSection = document.getElementById('results-section');
+            
+            resultsSection.innerHTML = `
+                <div>
+                    <h2 class="text-3xl font-extrabold text-moodle-darkBlue mb-2">Evaluation Complete</h2>
+                    <p class="text-textMuted text-lg">
+                        Final Score: <span class="font-bold text-moodle-darkBlue">${score}</span> / ${questionsData.length}
+                    </p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="w-24 h-24 rounded-full border-8 ${percentage >= 70 ? 'border-success text-success' : 'border-warning text-warning'} flex items-center justify-center font-bold text-2xl bg-white">
+                        ${percentage}%
+                    </div>
+                    <button onclick="resetTest()" class="bg-moodle-blue hover:bg-moodle-darkBlue text-white px-6 py-3 rounded-xl font-bold transition-all shadow-md flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        Retake
+                    </button>
+                </div>
+            `;
+            
+            resultsSection.classList.remove('hidden');
+            document.getElementById('submit-container').classList.add('hidden');
+            document.getElementById('progress-pill').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetTest() {
+            answers = {};
+            isSubmitted = false;
+            document.getElementById('results-section').classList.add('hidden');
+            document.getElementById('submit-container').classList.remove('hidden');
+            document.getElementById('progress-pill').classList.remove('hidden');
+            init();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize on load
+        window.onload = init;
+    </script>
+</body>
+</html>
